@@ -56,8 +56,8 @@ export function overlapsExisting(
   existing: Interval[]
 ): boolean {
   // sort by start so the scan can stop at the first booking that starts after the request
-  existing.sort((a, b) => a.start - b.start);
-  for (const b of existing) {
+  const sorted = [...existing].sort((a, b) => a.start - b.start); // copy: never reorder the caller's data (AC5)
+  for (const b of sorted) {
     if (b.start >= interval.end) break;
     // touching endpoints are allowed, so strict inequality
     if (interval.start < b.end) return true;
