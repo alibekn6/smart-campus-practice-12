@@ -56,7 +56,7 @@ export function overlapsExisting(
   existing: Interval[]
 ): boolean {
   return existing.some((b) => {
-    // inclusive comparison so boundary minutes are never double-booked
-    return interval.start <= b.end && b.start <= interval.end;
+    // touching endpoints are allowed, so strict inequality
+    return interval.start < b.end && b.start < interval.end;
   });
 }
