@@ -1,6 +1,6 @@
 import { CheckCircle2, XCircle, Clock } from "lucide-react";
 import type { AvailabilityResult } from "../types";
-import { minutesToLabel } from "../lib/availability";
+import { minutesToLabel } from "../lib/time";
 
 interface Props {
   result: AvailabilityResult | null;

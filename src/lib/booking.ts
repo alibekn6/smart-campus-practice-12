@@ -4,7 +4,7 @@ import { overlapsExisting, validateInterval } from "./availability";
 export interface BookingRequest {
   start: number; // minutes from 00:00
   end: number; // minutes from 00:00
-  now: number; // current time, minutes from 00:00
+  now: number | null; // current time, minutes from 00:00; null = no current-time check (Test mode)
   blocked: boolean;
   bookings: Interval[]; // existing bookings of the selected room
   roomName?: string; // only used in the reason text

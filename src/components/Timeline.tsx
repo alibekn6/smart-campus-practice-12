@@ -1,5 +1,5 @@
 import type { Booking } from "../types";
-import { minutesToLabel } from "../lib/availability";
+import { minutesToLabel } from "../lib/time";
 
 interface Props {
   bookings: Booking[];

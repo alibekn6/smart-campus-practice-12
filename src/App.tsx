@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { Building, Search, RefreshCw, FlaskConical } from "lucide-react";
 import type { AvailabilityResult, FieldErrors } from "./types";
 import { rooms, bookings } from "./sampleData";
-import { labelToMinutes, minutesToLabel } from "./lib/availability";
+import { labelToMinutes, minutesToLabel } from "./lib/time";
 import { checkBooking } from "./lib/booking";
 import RoomCard from "./components/RoomCard";
 import Timeline from "./components/Timeline";
@@ -61,7 +61,7 @@ function App() {
     const decision = checkBooking({
       start: startMin!,
       end: endMin!,
-      now: testMode ? -1 : currentMinutes,
+      now: testMode ? null : currentMinutes,
       blocked: (selectedRoom?.blocked ?? false) || markBlocked,
       bookings: roomBookings,
       roomName: selectedRoom?.name,
