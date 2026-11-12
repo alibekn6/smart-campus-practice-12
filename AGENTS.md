@@ -8,7 +8,7 @@ Read this file before proposing or making changes. Summarize its constraints bac
 Smart Campus room availability checker (KBTU, AI-Driven Software Engineering, Practices #06–#09).
 User story: as a student, I want to check a room's availability so that I can choose a valid booking time.
 
-- One page. One room is selected at a time; fictional rooms and bookings only.
+- One page. Exactly one room is selected and checked at a time. The fixtures are four fictional rooms (r1–r4) and four fictional bookings; do not add, rename or remove them, and never add real people, real rooms or real schedules.
 - A fixed "current time": `?now=HH:MM` in the URL, otherwise the system clock at page load.
 - The only output is an Available / Unavailable decision (plus validation messages under the inputs).
 - No login, no backend, no database, no saved bookings, no booking creation.
@@ -19,13 +19,15 @@ User story: as a student, I want to check a room's availability so that I can ch
 | Path | Role |
 |---|---|
 | `src/lib/booking.ts` | `checkBooking(request)` and `canBook(request)`: the pure decision the page calls (AC1/AC2 validation, then AC3 blocked, then AC4 overlap). |
-| `src/lib/availability.ts` | Pure rule helpers: `validateInterval` (AC1, AC2) and `overlapsExisting` (AC4); also the HH:MM helpers `minutesToLabel` / `labelToMinutes`. |
+| `src/lib/availability.ts` | Pure rule helpers: `validateInterval` (AC1, AC2) and `overlapsExisting` (AC4). |
+| `src/lib/time.ts` | HH:MM helpers `minutesToLabel` / `labelToMinutes` (presentation only, no rules). |
 | `src/App.tsx` | The page: room choice, time inputs, Test mode, Reset, result. |
 | `src/components/` | `RoomCard.tsx`, `Timeline.tsx`, `ResultBanner.tsx` (presentation only). |
 | `src/sampleData.ts` | Fixtures: `rooms` and `bookings` (one shape: `{ id, roomId, start, end, label }`, minutes after midnight). |
 | `src/types.ts` | Types and limits: `MINUTES_PER_DAY = 1440`, `MAX_BOOKING_MINUTES = 120`. |
 | `src/lib/booking.test.ts` | Lesson #07 suite, 27 tests (T01–T28, no T20). |
 | `src/lib/regression-bug-a.test.ts`, `src/lib/regression-bug-b.test.ts` | Practice #08 regression tests, 8 tests. |
+| `src/lib/refactor-regression.test.ts` | Practice #09 regression tests, 17 tests. |
 
 Times are minutes after midnight on one day (0–1440). Intervals are half-open `[start, end)`.
 
@@ -57,7 +59,7 @@ The order of checks is part of the contract: validation (AC1/AC2) first, then bl
 | Command | Purpose |
 |---|---|
 | `npm run dev` | Start the page (Vite). |
-| `npx vitest run` | Run all tests. Expected before this practice: 3 files, 35 passed. |
+| `npx vitest run` | Run all tests. Current expected baseline: 4 files, 52 passed (run the command for the live count). |
 | `npx vitest run src/lib/<file>.test.ts` | Run one test file. |
 | `npm run typecheck` | `tsc --noEmit -p tsconfig.app.json`. |
 | `npm run build` | Production build (Vite). |
@@ -71,9 +73,17 @@ The order of checks is part of the contract: validation (AC1/AC2) first, then bl
 4. Report the changed files, the rationale (problem -> pattern or none -> expected benefit) and the remaining limitations.
 5. Never claim that a test passed without running it. If you cannot run it, say so.
 
+## Review gate
+
+- Propose a diff and wait for explicit human approval before applying any change that was not dictated line by line.
+- A change is accepted only after the human has read the diff and the real output of `npx vitest run`, `npm run typecheck` and `npm run build`.
+- Diagnosis aids (agent skills, review bots) that may not run tests; the verification above still applies before any change is accepted.
+
 ## Forbidden scope changes
 
 - No login, backend, database, API, persistence, booking creation, calendar, notifications, analytics.
+- No secrets, API keys, tokens or credentials: not in code, not in env files, not in config.
+- No outbound network calls, webhooks or external service integrations. Agents never deploy or publish; publishing is done by the human owner after review.
 - No change to the acceptance contract AC1–AC6, to the fixture values, or to the public shape of `checkBooking` / `canBook` beyond what the requested change needs.
 - No edits to `vite.config.ts`, `tsconfig*.json`, `eslint.config.js`, `tailwind.config.js` or `package.json` unless the requested change requires it and the reason is stated.
 - No "while I'm here" cleanups, renames or comment rewrites outside the requested change.
