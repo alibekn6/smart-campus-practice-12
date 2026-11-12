@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { Building, Search, RefreshCw, FlaskConical } from "lucide-react";
 import type { AvailabilityResult, FieldErrors } from "./types";
 import { rooms, bookings } from "./sampleData";
-import { labelToMinutes, minutesToLabel } from "./lib/time";
+import { labelToMinutes, minutesToLabel, parseEndTime } from "./lib/time";
 import { checkBooking } from "./lib/booking";
 import RoomCard from "./components/RoomCard";
 import Timeline from "./components/Timeline";
@@ -39,13 +39,13 @@ function App() {
   );
 
   const candidateStart = labelToMinutes(startTimeStr);
-  const candidateEnd = labelToMinutes(endTimeStr);
+  const candidateEnd = parseEndTime(endTimeStr);
 
   const handleCheck = () => {
     setHasChecked(true);
 
     const startMin = labelToMinutes(startTimeStr);
-    const endMin = labelToMinutes(endTimeStr);
+    const endMin = parseEndTime(endTimeStr);
 
     // Parse-level validation
     const parseErrors: FieldErrors = {};
