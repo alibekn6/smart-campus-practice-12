@@ -28,6 +28,7 @@ User story: as a student, I want to check a room's availability so that I can ch
 | `src/lib/booking.test.ts` | Lesson #07 suite, 27 tests (T01–T28, no T20). |
 | `src/lib/regression-bug-a.test.ts`, `src/lib/regression-bug-b.test.ts` | Practice #08 regression tests, 8 tests. |
 | `src/lib/refactor-regression.test.ts` | Practice #09 regression tests, 17 tests. |
+| `src/lib/end-time-regression.test.ts` | Practice #10 regression tests for the 24:00 end time (`parseEndTime` in `time.ts`), 7 tests. |
 
 Times are minutes after midnight on one day (0–1440). Intervals are half-open `[start, end)`.
 
@@ -59,7 +60,7 @@ The order of checks is part of the contract: validation (AC1/AC2) first, then bl
 | Command | Purpose |
 |---|---|
 | `npm run dev` | Start the page (Vite). |
-| `npx vitest run` | Run all tests. Current expected baseline: 4 files, 52 passed (run the command for the live count). |
+| `npx vitest run` | Run all tests. Current expected baseline: 5 files, 59 passed (run the command for the live count). |
 | `npx vitest run src/lib/<file>.test.ts` | Run one test file. |
 | `npm run typecheck` | `tsc --noEmit -p tsconfig.app.json`. |
 | `npm run build` | Production build (Vite). |
