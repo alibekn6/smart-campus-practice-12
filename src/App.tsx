@@ -7,6 +7,8 @@ import { checkBooking } from "./lib/booking";
 import RoomCard from "./components/RoomCard";
 import Timeline from "./components/Timeline";
 import ResultBanner from "./components/ResultBanner";
+import ExplainPanel from "./components/ExplainPanel";
+import { createMockAdapter, toExplainInput, type ExplainInput, type MockMode } from "./lib/explain";
 
 // ?now=09:00 fixes the clock so manual checks are repeatable
 function getCurrentMinutes(): number {
@@ -16,6 +18,11 @@ function getCurrentMinutes(): number {
   const now = new Date();
   return now.getHours() * 60 + now.getMinutes();
 }
+
+// ?llm=timeout|error|no-key|bad-output simulates explanation failures (AC4); default is the mock adapter
+const MOCK_MODES: MockMode[] = ["ok", "timeout", "error", "no-key", "bad-output"];
+const llmParam = new URLSearchParams(window.location.search).get("llm") as MockMode | null;
+const explainAdapter = createMockAdapter(llmParam && MOCK_MODES.includes(llmParam) ? llmParam : "ok");
 
 function App() {
   const [selectedRoomId, setSelectedRoomId] = useState<string | null>(null);
@@ -27,6 +34,7 @@ function App() {
   const [result, setResult] = useState<AvailabilityResult | null>(null);
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
   const [hasChecked, setHasChecked] = useState(false);
+  const [explainInput, setExplainInput] = useState<ExplainInput | null>(null);
 
   const selectedRoom = useMemo(
     () => rooms.find((r) => r.id === selectedRoomId) ?? null,
@@ -55,17 +63,21 @@ function App() {
     if (parseErrors.startTime || parseErrors.endTime) {
       setFieldErrors(parseErrors);
       setResult(null);
+      setExplainInput(null);
       return;
     }
 
-    const decision = checkBooking({
+    const request = {
       start: startMin!,
       end: endMin!,
       now: testMode ? null : currentMinutes,
       blocked: (selectedRoom?.blocked ?? false) || markBlocked,
       bookings: roomBookings,
       roomName: selectedRoom?.name,
-    });
+    };
+    const decision = checkBooking(request);
+    // the explanation input is derived from the deterministic decision, never the other way round
+    setExplainInput(selectedRoom ? toExplainInput(request, decision) : null);
 
     if (decision.status === "invalid") {
       setFieldErrors(decision.errors);
@@ -89,6 +101,7 @@ function App() {
     setResult(null);
     setFieldErrors({});
     setHasChecked(false);
+    setExplainInput(null);
     setCurrentMinutes(getCurrentMinutes());
   };
 
@@ -284,6 +297,9 @@ function App() {
               }
               roomName={selectedRoom?.name ?? null}
             />
+            {explainInput && (result || fieldErrors.startTime || fieldErrors.endTime) && (
+              <ExplainPanel key={JSON.stringify(explainInput)} input={explainInput} adapter={explainAdapter} />
+            )}
           </section>
 
           {/* Footer note */}
