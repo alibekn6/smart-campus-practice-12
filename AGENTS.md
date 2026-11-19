@@ -11,6 +11,7 @@ User story: as a student, I want to check a room's availability so that I can ch
 - One page. Exactly one room is selected and checked at a time. The fixtures are four fictional rooms (r1–r4) and four fictional bookings; do not add, rename or remove them, and never add real people, real rooms or real schedules.
 - A fixed "current time": `?now=HH:MM` in the URL, otherwise the system clock at page load.
 - The only output is an Available / Unavailable decision (plus validation messages under the inputs).
+- Practice #11 scope amendment (approved by the student): an optional "Explain availability" text under the decision. It only explains the deterministic decision, never changes it. It uses a clearly labelled mock adapter (`src/lib/explain.ts`); a real LLM call must run server-side, never with an API key in the browser. `?llm=timeout|error|no-key|bad-output` simulates failures.
 - No login, no backend, no database, no saved bookings, no booking creation.
 - `@supabase/supabase-js` in `package.json` is unused template baggage. Do not wire it up.
 
@@ -28,6 +29,9 @@ User story: as a student, I want to check a room's availability so that I can ch
 | `src/lib/booking.test.ts` | Lesson #07 suite, 27 tests (T01–T28, no T20). |
 | `src/lib/regression-bug-a.test.ts`, `src/lib/regression-bug-b.test.ts` | Practice #08 regression tests, 8 tests. |
 | `src/lib/refactor-regression.test.ts` | Practice #09 regression tests, 17 tests. |
+| `src/lib/explain.ts` | Explanation contract: `toExplainInput`, input/output validation, prompt, fallback, `explainAvailability`, mock adapter. No booking rules. |
+| `src/components/ExplainPanel.tsx` | "Explain availability" button and the labelled explanation box. |
+| `src/lib/explain.test.ts`, `src/lib/review-regression.test.ts` | Practice #11 tests: 14 feature tests (E01–E14) and 7 review regression tests. |
 | `src/lib/end-time-regression.test.ts` | Practice #10 regression tests for the 24:00 end time (`parseEndTime` in `time.ts`), 7 tests. |
 
 Times are minutes after midnight on one day (0–1440). Intervals are half-open `[start, end)`.
@@ -60,7 +64,7 @@ The order of checks is part of the contract: validation (AC1/AC2) first, then bl
 | Command | Purpose |
 |---|---|
 | `npm run dev` | Start the page (Vite). |
-| `npx vitest run` | Run all tests. Current expected baseline: 5 files, 59 passed (run the command for the live count). |
+| `npx vitest run` | Run all tests. Current expected baseline: 7 files, 80 passed (run the command for the live count). |
 | `npx vitest run src/lib/<file>.test.ts` | Run one test file. |
 | `npm run typecheck` | `tsc --noEmit -p tsconfig.app.json`. |
 | `npm run build` | Production build (Vite). |
