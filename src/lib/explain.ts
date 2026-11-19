@@ -84,7 +84,9 @@ export function buildPrompt(input: ExplainInput): { system: string; context: str
 }
 
 const SAYS_UNAVAILABLE = /\b(unavailable|not available|cannot|can't|can not|blocked|overlap|conflict|rejected)\b/i;
-const SAYS_AVAILABLE = /\b(is available|is free|can book|can be booked)\b/i;
+// Positive "you can have it" wording. Negated forms ("is not available", "cannot be booked") do not match these phrases,
+// so no sentence-wide "not" exception is needed (review finding F1: any "not" anywhere used to switch the check off).
+const SAYS_AVAILABLE = /\b(is available|are available|is free|is open|can book|can be booked|you can use|go ahead|good news)\b/i;
 
 // AC2: the output must be short, plain text, agree with the status and mention no times that were not supplied.
 export function validateExplanation(raw: unknown, input: ExplainInput): string | null {
@@ -96,7 +98,7 @@ export function validateExplanation(raw: unknown, input: ExplainInput): string |
   const sentences = text.trim().split(/(?<=[.!?])\s+/).filter(Boolean);
   if (sentences.length > 2) return "Explanation has more than two sentences.";
   if (input.isAvailable && SAYS_UNAVAILABLE.test(text)) return "Explanation contradicts the Available status.";
-  if (!input.isAvailable && SAYS_AVAILABLE.test(text) && !/\bnot\b|\bisn't\b/i.test(text)) return "Explanation contradicts the Unavailable status.";
+  if (!input.isAvailable && SAYS_AVAILABLE.test(text)) return "Explanation contradicts the Unavailable status.";
   const allowed = new Set([minutesToLabel(input.start), minutesToLabel(input.end)]);
   for (const t of text.match(/\b\d{1,2}:\d{2}\b/g) ?? []) {
     if (!allowed.has(t.padStart(5, "0"))) return `Explanation mentions a time that was not supplied (${t}).`;

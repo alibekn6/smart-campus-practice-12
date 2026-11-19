@@ -140,7 +140,10 @@ function App() {
               </span>
               <h2 className="text-sm font-semibold text-slate-800">Choose a room</h2>
             </div>
-            <RoomCard rooms={rooms} selectedId={selectedRoomId} onSelect={setSelectedRoomId} />
+            <RoomCard rooms={rooms} selectedId={selectedRoomId} onSelect={(id) => {
+              setSelectedRoomId(id);
+              setExplainInput(null); // review finding F3: never explain a request that is no longer on screen
+            }} />
           </section>
 
           {/* Step 2: Time interval */}
@@ -167,6 +170,7 @@ function App() {
                     onChange={(e) => {
                       setStartTimeStr(e.target.value);
                       if (hasChecked) setResult(null);
+                      setExplainInput(null);
                     }}
                     className={`w-full rounded-xl border px-3 py-2.5 text-sm text-slate-900 outline-none transition-colors placeholder:text-slate-400 focus:ring-2 ${
                       fieldErrors.startTime
@@ -192,6 +196,7 @@ function App() {
                     onChange={(e) => {
                       setEndTimeStr(e.target.value);
                       if (hasChecked) setResult(null);
+                      setExplainInput(null);
                     }}
                     className={`w-full rounded-xl border px-3 py-2.5 text-sm text-slate-900 outline-none transition-colors placeholder:text-slate-400 focus:ring-2 ${
                       fieldErrors.endTime
@@ -218,6 +223,7 @@ function App() {
                   onChange={(e) => {
                     setMarkBlocked(e.target.checked);
                     setResult(null);
+                    setExplainInput(null);
                   }}
                   className="h-4 w-4 rounded border-slate-300"
                 />
@@ -250,6 +256,7 @@ function App() {
                   onClick={() => {
                     setTestMode((v) => !v);
                     setResult(null);
+                    setExplainInput(null);
                     setFieldErrors({});
                   }}
                   className={[
