@@ -32,6 +32,10 @@ User story: as a student, I want to check a room's availability so that I can ch
 | `src/lib/explain.ts` | Explanation contract: `toExplainInput`, input/output validation, prompt, fallback, `explainAvailability`, mock adapter. No booking rules. |
 | `src/components/ExplainPanel.tsx` | "Explain availability" button and the labelled explanation box. |
 | `src/lib/explain.test.ts`, `src/lib/review-regression.test.ts` | Practice #11 tests: 14 feature tests (E01–E14) and 7 review regression tests. |
+| `src/lib/contract.ts` | Practice #12 shared contract (`docs/CONTRACT.md`): one room, start + duration in, `{ available, reasonCode, message }` out; validation, then the decision via `checkBooking`, then the message. |
+| `src/components/ContractView.tsx` | Practice #12 contract page, opened with `?view=contract` (`src/main.tsx` chooses the page and reads the clock for it). |
+| `src/lib/contract.test.ts` | Practice #12 shared test cases T1–T8 and 7 contract checks (15 tests). |
+| `docs/CONTRACT.md`, `docs/contract-tests.json` | The shared requirement sheet and test inputs used by both the code-based and the low-code (Appsmith) implementation. |
 | `src/lib/end-time-regression.test.ts` | Practice #10 regression tests for the 24:00 end time (`parseEndTime` in `time.ts`), 7 tests. |
 
 Times are minutes after midnight on one day (0–1440). Intervals are half-open `[start, end)`.
@@ -56,7 +60,7 @@ The order of checks is part of the contract: validation (AC1/AC2) first, then bl
 - Never mutate booking fixtures or request objects. Copy before sorting.
 - Keep the existing UI: texts, layout, colours, Test mode, Reset and the responsive behaviour. Do not redesign.
 - Do not weaken, delete or rename existing tests or assertions. Add new tests in new files or new `describe` blocks.
-- The rule layer must use the supplied `now`, never `Date`. Only `App.tsx` reads the clock.
+- The rule layer must use the supplied `now`, never `Date`. Only the pages (`App.tsx`, `main.tsx` for the contract page) read the clock.
 - Keep file names and exports stable unless the change is the point; update every import you break.
 
 ## Commands
@@ -64,7 +68,7 @@ The order of checks is part of the contract: validation (AC1/AC2) first, then bl
 | Command | Purpose |
 |---|---|
 | `npm run dev` | Start the page (Vite). |
-| `npx vitest run` | Run all tests. Current expected baseline: 7 files, 80 passed (run the command for the live count). |
+| `npx vitest run` | Run all tests. Current expected baseline: 8 files, 95 passed (run the command for the live count). |
 | `npx vitest run src/lib/<file>.test.ts` | Run one test file. |
 | `npm run typecheck` | `tsc --noEmit -p tsconfig.app.json`. |
 | `npm run build` | Production build (Vite). |
