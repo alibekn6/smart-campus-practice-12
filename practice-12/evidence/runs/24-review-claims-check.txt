@@ -1,0 +1,5 @@
+low-code 23:00+60: available: true · reasonCode: AVAILABLE | Available: Aurora Hall is free from 23:00 to 24:00.
+low-code 23:01+60: available: false · reasonCode: ENDS_AFTER_MIDNIGHT | The booking must end by 24:00 on the same day.
+low-code anonymous view: Download button visible = True | Sign in button visible = True
+code-based 23:00+60: available: true · reasonCode: AVAILABLE | Available: Aurora Hall is free from 23:00 to 24:00.
+code-based 23:01+60: available: false · reasonCode: ENDS_AFTER_MIDNIGHT | The booking must end by 24:00 on the same day.

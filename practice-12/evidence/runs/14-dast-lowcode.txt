@@ -1,0 +1,12 @@
+instart    | <img src=x onerror=alert(1)> | available: false · reasonCode: INVALID_START         | msg="Enter the start time as HH:MM, for example 14:30." | injected=0
+instart    | "><script>alert(1)</script>  | available: false · reasonCode: INVALID_START         | msg="Enter the start time as HH:MM, for example 14:30." | injected=0
+instart    | 10:30' OR '1'='1             | available: false · reasonCode: INVALID_START         | msg="Enter the start time as HH:MM, for example 14:30." | injected=0
+instart    | {{7*7}}                      | available: false · reasonCode: INVALID_START         | msg="Enter the start time as HH:MM, for example 14:30." | injected=0
+instart    | {{appsmith.user.email}}      | available: false · reasonCode: INVALID_START         | msg="Enter the start time as HH:MM, for example 14:30." | injected=0
+induration | <img src=x onerror=alert(1)> | available: false · reasonCode: INVALID_DURATION      | msg="Duration must be a whole number of minutes from 1 to 120." | injected=0
+induration | "><script>alert(1)</script>  | available: false · reasonCode: INVALID_DURATION      | msg="Duration must be a whole number of minutes from 1 to 120." | injected=0
+induration | 10:30' OR '1'='1             | available: false · reasonCode: INVALID_DURATION      | msg="Duration must be a whole number of minutes from 1 to 120." | injected=0
+induration | {{7*7}}                      | available: false · reasonCode: INVALID_DURATION      | msg="Duration must be a whole number of minutes from 1 to 120." | injected=0
+induration | {{appsmith.user.email}}      | available: false · reasonCode: INVALID_DURATION      | msg="Duration must be a whole number of minutes from 1 to 120." | injected=0
+?now=<img ...> -> "Aurora Hall · North Wing · Current time: 14:52 · fictional data", img in page text widgets: 0
+dialogs fired: 0 []

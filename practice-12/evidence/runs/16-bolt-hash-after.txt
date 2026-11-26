@@ -1,0 +1,4 @@
+$ node hash.cjs   # Bolt terminal, after upload
+HASH 29 files b295dd22012b7afa
+$ node hash.cjs   # local, branch p12-contract
+HASH 29 files b295dd22012b7afa

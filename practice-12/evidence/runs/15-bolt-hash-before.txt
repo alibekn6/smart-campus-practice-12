@@ -1,0 +1,4 @@
+$ node hash.cjs   # Bolt terminal, before upload (Bolt Version 14 = Practice #11 final)
+HASH 26 files 2b5987f3b7980fd2
+$ node hash.cjs   # local, git archive p12-baseline
+HASH 26 files 2b5987f3b7980fd2

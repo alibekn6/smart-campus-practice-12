@@ -1,0 +1,15 @@
+$ sh -c echo "## dangerous sinks (dangerouslySetInnerHTML, innerHTML, eval, new Function, document.write):"; grep -rnE "dangerouslySetInnerHTML|innerHTML|eval\(|new Function|document\.write" src || echo "none"; echo "## secrets (key/token/secret/password patterns, .env files):"; grep -rniE "api[_-]?key\s*[:=]|secret\s*[:=]|password\s*[:=]|token\s*[:=]|sk-[a-z0-9]{10}" src index.html || echo "none"; ls -a | grep -i "^\.env" || echo "no .env files"; echo "## network calls from the page (fetch, XMLHttpRequest, WebSocket):"; grep -rnE "fetch\(|XMLHttpRequest|WebSocket" src || echo "none"; echo "## raw user input rendered? (contract messages built only from parsed numbers):"; grep -nE "startTime|duration" src/lib/contract.ts | grep -n "message" || echo "message never interpolates startTime/duration strings"; echo "## ESLint:"; npx eslint src && echo "eslint: 0 problems"   # SAST-style search: dangerous sinks, secrets, network calls in src
+# branch: p12-contract @ 4256b8f, 2026-11-26 14:19:48
+## dangerous sinks (dangerouslySetInnerHTML, innerHTML, eval, new Function, document.write):
+none
+## secrets (key/token/secret/password patterns, .env files):
+none
+no .env files
+## network calls from the page (fetch, XMLHttpRequest, WebSocket):
+none
+## raw user input rendered? (contract messages built only from parsed numbers):
+message never interpolates startTime/duration strings
+## ESLint:
+eslint: 0 problems
+
+exit code: 0

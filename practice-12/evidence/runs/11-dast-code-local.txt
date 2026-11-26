@@ -1,0 +1,10 @@
+Start time (HH:MM)   | <img src=x onerror=alert(1)>     | reason=INVALID_START    | msg="Enter the start time as HH:MM, for example 14:30." | injected_elements=0
+Start time (HH:MM)   | "><script>alert(1)</script>      | reason=INVALID_START    | msg="Enter the start time as HH:MM, for example 14:30." | injected_elements=0
+Start time (HH:MM)   | 10:30' OR '1'='1                 | reason=INVALID_START    | msg="Enter the start time as HH:MM, for example 14:30." | injected_elements=0
+Start time (HH:MM)   | {{7*7}}                          | reason=INVALID_START    | msg="Enter the start time as HH:MM, for example 14:30." | injected_elements=0
+Duration (minutes)   | <img src=x onerror=alert(1)>     | reason=INVALID_DURATION | msg="Duration must be a whole number of minutes from 1 to 120." | injected_elements=0
+Duration (minutes)   | "><script>alert(1)</script>      | reason=INVALID_DURATION | msg="Duration must be a whole number of minutes from 1 to 120." | injected_elements=0
+Duration (minutes)   | 10:30' OR '1'='1                 | reason=INVALID_DURATION | msg="Duration must be a whole number of minutes from 1 to 120." | injected_elements=0
+Duration (minutes)   | {{7*7}}                          | reason=INVALID_DURATION | msg="Duration must be a whole number of minutes from 1 to 120." | injected_elements=0
+?now=<img ...>  -> header clock shows "14:20" (falls back to the device clock), injected_elements=0
+dialogs fired: 0 []

@@ -1,0 +1,6 @@
+TYPECHECK_OK
+✓ built in 5.58s
+
+~/project 10s
+❯
+(LINT_OK printed first and scrolled out of the 4-line panel; TYPECHECK_OK can only print after LINT_OK because of &&)

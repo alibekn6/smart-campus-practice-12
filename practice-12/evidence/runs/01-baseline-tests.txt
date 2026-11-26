@@ -1,0 +1,20 @@
+$ npx vitest run   # Task 01 baseline, Practice #11 final
+# branch: p12-contract @ fc09992, 2026-11-26 14:15:44
+
+ RUN  v3.2.4 /Users/alibek/stplace/software/practice-12/smart-campus
+
+ ✓ src/lib/regression-bug-a.test.ts (5 tests) 2ms
+ ✓ src/lib/end-time-regression.test.ts (7 tests) 2ms
+ ✓ src/lib/regression-bug-b.test.ts (3 tests) 2ms
+ ✓ src/lib/refactor-regression.test.ts (17 tests) 4ms
+ ✓ src/lib/review-regression.test.ts (7 tests) 11ms
+ ✓ src/lib/booking.test.ts (27 tests) 9ms
+ ✓ src/lib/explain.test.ts (14 tests) 226ms
+
+ Test Files  7 passed (7)
+      Tests  80 passed (80)
+   Start at  14:15:47
+   Duration  485ms (transform 209ms, setup 0ms, collect 373ms, tests 256ms, environment 1ms, prepare 320ms)
+
+
+exit code: 0

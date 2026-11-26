@@ -1,0 +1,31 @@
+$ sh -c npm audit --omit=dev; echo "--- full tree incl. dev:"; npm audit | tail -25   # SCA: dependency advisories
+# branch: p12-contract @ 4256b8f, 2026-11-26 14:19:26
+found 0 vulnerabilities
+--- full tree incl. dev:
+source-map-js  1.0.0 - 1.2.1
+Severity: high
+source-map-js allows event-loop denial of service through indexed source-map section offsets - https://github.com/advisories/GHSA-68fv-2mgg-jv7q
+fix available via `npm audit fix`
+node_modules/source-map-js
+
+tinypool  <=2.1.1
+Severity: critical
+Tinypool: Prototype Pollution gadget in worker options leads to Remote Code Execution - https://github.com/advisories/GHSA-5gmw-xhrv-c9v3
+Tinypool: Prototype Pollution Gadget to RCE in run() options - https://github.com/advisories/GHSA-85c8-ppgw-ccpr
+fix available via `npm audit fix`
+node_modules/tinypool
+
+
+
+yaml  2.0.0 - 2.8.2
+Severity: moderate
+yaml is vulnerable to Stack Overflow via deeply nested YAML collections - https://github.com/advisories/GHSA-48c2-rrv3-qjmp
+fix available via `npm audit fix`
+node_modules/yaml
+
+24 vulnerabilities (2 low, 7 moderate, 13 high, 2 critical)
+
+To address all issues, run:
+  npm audit fix
+
+exit code: 0

@@ -1,0 +1,2 @@
+1280px Aurora Hall 10:00-11:00: errors=[] banner="Available |  | Aurora Hall is available from 10:00 to 11:00. |  | Explain availability" horizontal_overflow=False
+390px Aurora Hall 09:30-10:30: errors=[] banner="Unavailable |  | The requested interval overlaps an existing booking in Aurora Hall. |  | Explain availability" horizontal_overflow=False

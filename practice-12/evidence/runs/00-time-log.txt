@@ -1,0 +1,13 @@
+2026-11-26 14:15:37 START setup code-based (copy repo from Practice #11, npm ci)
+2026-11-26 14:16:42 END setup code-based; baseline frozen: tag p12-baseline @ fc09992, 7 files / 80 tests passed, lint+typecheck+build OK, screenshots 00-baseline-*.png
+2026-11-26 14:16:42 START Task 02 shared contract (docs/CONTRACT.md)
+2026-11-26 14:17:04 END Task 02 contract (docs/CONTRACT.md: story, AC1-AC6, inputs/outputs, 7 reason codes, T1-T8)
+2026-11-26 14:17:04 START implementation code-based (contract.ts + ContractView, tests first)
+2026-11-26 14:19:19 END implementation code-based (first run of all tests: 15/15 contract tests passed, no defects to debug)
+2026-11-26 14:19:19 END testing code-based local (UI T1-T8: 8/8 desktop 1280px, 8/8 mobile 390px, no horizontal overflow; 8 files / 95 tests; lint/typecheck/build OK)
+2026-11-26 14:20:07 security review code-based local: SCA npm audit (prod 0 vulns, dev 24), SAST grep (no sinks/secrets/network), DAST probe 8 payloads + ?now= -> 0 dialogs, 0 injected elements
+2026-11-26 14:29:50 START setup low-code (Appsmith Cloud free plan; Google sign-in done, onboarding 'Connect a datasource' skipped: no datasource needed)
+2026-11-26 14:47:48 END setup+implementation low-code (JS object Checker + 10 widgets; drag/drop, property wiring, layout fixes); START deploy + testing low-code
+2026-11-26 14:53:36 END testing low-code (deployed public app, anonymous browser: T1-T8 8/8 at 1280px and 390px; DAST 10 payloads + ?now= -> 0 dialogs; defect D1 found: Check clicked <~0.3 s after typing shows no result because the clear-on-edit handler runs after the click; export appsmith-export.json, no datasources, no e-mails)
+2026-11-26 15:02:19 Bolt: baseline hash matched (2b5987f3), 7 files uploaded, hash matched (b295dd22), 95/95 tests, lint/typecheck/build OK, published (Update); live ?view=contract T1-T8 8/8 desktop + mobile; headers checked
+2026-11-26 15:03:27 Bolt Plan mode: comparison and review prompt sent
