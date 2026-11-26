@@ -86,7 +86,7 @@ The order of checks is part of the contract: validation (AC1/AC2) first, then bl
 
 - Propose a diff and wait for explicit human approval before applying any change that was not dictated line by line.
 - A change is accepted only after the human has read the diff and the real output of `npx vitest run`, `npm run typecheck` and `npm run build`.
-- Diagnosis aids (agent skills, review bots) that may not run tests; the verification above still applies before any change is accepted.
+- Diagnosis aids (agent skills, review bots) may not run tests; the verification above still applies before any change is accepted.
 
 ## Forbidden scope changes
 
